@@ -1,4 +1,4 @@
-import { collection, getDocs, doc, getDoc } from "firebase/firestore";
+import { collection, getDocs, doc, getDoc, addDoc } from "firebase/firestore";
 import { db } from "../config/firebase.js";
 
 const productsColecction = collection(db, "products");
@@ -24,4 +24,16 @@ export const getProductById = async (id) => {
     ...snapshot.data(),
     id: snapshot.id,
   };
+};
+
+
+export const createProduct = async (data) =>{
+
+    const reference = await addDoc(productsColecction, data)
+
+    return{
+        ...data,
+        id: reference.id,
+    };
+
 };
