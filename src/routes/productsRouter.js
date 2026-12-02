@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { getProducts, getProductsId } from "../controllers/productsController.js";
+import { getProduct, getProducts,  } from "../controllers/productsController.js";
 
 
 const router = Router();
@@ -7,7 +7,7 @@ const router = Router();
 router.get('/', getProducts);
 
 
-router.get('/:id', getProductsId)
+router.get('/:id', getProduct)
 
 
 export default router;
