@@ -1,6 +1,7 @@
 import express from 'express';
 import cors from 'cors';
 import productRouter from './src/routes/productsRouter.js';
+import autoRouter from './src/routes/authRouter.js'
 
 const PORT = 3000;
 
@@ -14,6 +15,7 @@ app.get("/", (req,res)=>{
 })
 
 app.use('/api/products',productRouter);
+app.use('/api/auth', autoRouter)
 
 app.listen(PORT, ()=>{
     console.log('Servidor conectado http://localhost:'+ PORT);
