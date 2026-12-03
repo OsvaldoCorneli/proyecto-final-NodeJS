@@ -1,4 +1,4 @@
-import { collection, getDocs, doc, getDoc, addDoc } from "firebase/firestore";
+import { collection, getDocs, doc, getDoc, addDoc,deleteDoc } from "firebase/firestore";
 import { db } from "../config/firebase.js";
 
 const productsColecction = collection(db, "products");
@@ -37,3 +37,21 @@ export const createProduct = async (data) =>{
     };
 
 };
+
+
+export const deleteProduct = async (id)=>{
+  const reference = doc(db, "products", id);
+  const snapshot = await getDoc(reference);
+
+  if(!snapshot.exists()){
+    return null;
+  }
+
+  await deleteDoc(reference);
+
+  return {
+    ...snapshot.data(),
+    id: snapshot.id,
+  }
+
+}

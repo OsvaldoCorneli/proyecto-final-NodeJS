@@ -1,4 +1,4 @@
-import { listProducts , findProduct, addProduct } from "../services/productsService.js";
+import { listProducts , findProduct, addProduct, removeProduct } from "../services/productsService.js";
 
 export const getProducts = async (req, res) => {
   try {
@@ -11,11 +11,10 @@ export const getProducts = async (req, res) => {
 
 export const getProduct = async (req, res) =>{
 try {
-    console.log(req.params.id)
     const product = await findProduct(req.params.id);
 
     if(!product){
-        res.status(404).json({error: "Producto no encontrado"});
+        return res.status(404).json({error: "Producto no encontrado"});
     };
 
     res.status(200).json(product)
@@ -54,3 +53,24 @@ export const postProduct = async (req, res) => {
         });
     }
 };
+
+export const removeProductById = async (req,res)=>{
+    try {
+        const product = await removeProduct(req.params.id);
+        if(!product){
+            return res.status(404).json(
+                {error: "producto no encontrado"},
+            )
+        }
+
+        res.status(200).json({
+            message: "Producto eliminado",
+            product
+        })
+    } catch (error) {
+        res.status(500).json({
+            error: "Error al eliminar el producto"
+        })
+    }
+
+}
