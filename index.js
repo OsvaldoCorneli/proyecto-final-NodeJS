@@ -16,6 +16,11 @@ app.get("/", (req,res)=>{
 
 app.use('/api/products',productRouter);
 app.use('/api/auth', autoRouter)
+app.use((req, res) => {
+    res.status(404).json({
+        error: "Ruta no encontrada"
+    });
+});
 
 app.listen(PORT, ()=>{
     console.log('Servidor conectado http://localhost:'+ PORT);
